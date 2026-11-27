@@ -18,3 +18,6 @@ desktop.ini
 # 本地等待/push 辅助
 .wait-and-push.ps1
 .push-wait.log
+
+# 仓库元信息草稿（本地）
+.repo-meta.md
