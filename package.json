@@ -1,0 +1,48 @@
+{
+  "name": "dsh-assistant-digest",
+  "version": "0.1.0",
+  "description": "模型只读过程摘要、结论保持完整：压缩历史助手消息（丢弃历史思考、截断过程文本），会话日志与界面原文不动。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./digest": "./lib/digest.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "token",
+    "context"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GITHUB_USER/dsh-assistant-digest.git"
+  },
+  "homepage": "https://github.com/GITHUB_USER/dsh-assistant-digest#readme",
+  "bugs": {
+    "url": "https://github.com/GITHUB_USER/dsh-assistant-digest/issues"
+  },
+  "author": "Wen",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

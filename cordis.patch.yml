@@ -1,0 +1,6 @@
+# Bundle patch 层：本包自带的挂载行（按 standalone bundle 安装时生效）。
+# 当前默认走 profile 级挂载：C:\Users\Wen\.dsh\profiles\desktop\cordis.patch.yml
+# 里的 `id: assistant-digest` 那一行。
+- insert:
+    - id: assistant-digest
+      name: 'dsh-assistant-digest'
