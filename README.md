@@ -83,7 +83,16 @@ cd C:\Users\Wen\.dsh\plugins\dsh-assistant-digest; node --test test/*.test.js
 
 ## 上传 / 更新到 GitHub
 
-本机 hosts 把 `github.com`、`api.github.com` 指向 `127.0.0.1`，HTTPS 走不通；SSH 到 `ssh.github.com:443` 可用。`~/.ssh/config` 已把 `github.com` 重定向到 `ssh.github.com:443`。
+`origin` 用 HTTPS，实测可推送。hosts 里 `github.com` 虽指向 `127.0.0.1`，但本机 443 有本地代理在监听，git 的 HTTPS 通路正常。
+
+若某天 HTTPS 报 `CRYPT_E_NO_REVOCATION_CHECK`（schannel 吊销检查失败），两条备选：
+
+```powershell
+# 1) 关掉 schannel 吊销检查
+git config --global http.schannelCheckRevoke false
+# 2) 或改走 SSH（~/.ssh/config 已把 github.com 指到 ssh.github.com:443）
+git remote set-url origin git@github.com:Vivy661/dsh-assistant-digest.git
+```
 
 ```powershell
 # 首次：加远端并推送
