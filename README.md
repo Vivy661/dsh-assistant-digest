@@ -14,7 +14,7 @@
 
 ```powershell
 # 1. 克隆到插件目录
-git clone https://github.com/Vivy661/dsh-assistant-digest.git "$env:USERPROFILE\.dsh\plugins\dsh-assistant-digest"
+git clone git@github.com:Vivy661/dsh-assistant-digest.git "$env:USERPROFILE\.dsh\plugins\dsh-assistant-digest"
 
 # 2. 让 profile 找得到它（junction 指向源码目录）
 $profile = "$env:USERPROFILE\.dsh\profiles\desktop"
@@ -80,3 +80,25 @@ cd C:\Users\Wen\.dsh\plugins\dsh-assistant-digest; node --test test/*.test.js
 - 只影响模型输入，不影响 UI transcript、会话日志、`dsh-context` 的统计卡片。
 - 原生 replay 元数据（`source.replayState`）在块数变化时会被摘掉，避免适配器报 `block count mismatch`；同一前缀仍然逐字节稳定，KV cache 从第一次压缩处重算一次、之后继续复用。
 - 压缩结果按消息对象记忆（WeakMap），同一消息永远给同一个对象；`deriveMessages()` 的冻结输入不受影响。
+
+## 上传 / 更新到 GitHub
+
+本机 hosts 把 `github.com`、`api.github.com` 指向 `127.0.0.1`，HTTPS 走不通；SSH 到 `ssh.github.com:443` 可用。`~/.ssh/config` 已把 `github.com` 重定向到 `ssh.github.com:443`。
+
+```powershell
+# 首次：加远端并推送
+git remote add origin git@github.com:Vivy661/dsh-assistant-digest.git
+git push -u origin main
+
+# 日常更新
+cd "$env:USERPROFILE\.dsh\plugins\dsh-assistant-digest"
+git add -A
+git commit -m "feat: 说明本次改动"
+git push
+```
+
+改了 `lib/` 后不需要重装：profile 里是 junction 指向源码目录，DSH 热重载即生效。
+
+## License
+
+MIT
