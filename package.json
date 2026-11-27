@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "dsh-assistant-digest",
   "version": "0.1.0",
   "description": "模型只读过程摘要、结论保持完整：压缩历史助手消息（丢弃历史思考、截断过程文本），会话日志与界面原文不动。",
@@ -29,11 +29,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GITHUB_USER/dsh-assistant-digest.git"
+    "url": "git+https://github.com/Vivy661/dsh-assistant-digest.git"
   },
-  "homepage": "https://github.com/GITHUB_USER/dsh-assistant-digest#readme",
+  "homepage": "https://github.com/Vivy661/dsh-assistant-digest#readme",
   "bugs": {
-    "url": "https://github.com/GITHUB_USER/dsh-assistant-digest/issues"
+    "url": "https://github.com/Vivy661/dsh-assistant-digest/issues"
   },
   "author": "Wen",
   "dsh": {

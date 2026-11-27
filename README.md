@@ -1,4 +1,4 @@
-# dsh-assistant-digest
+﻿# dsh-assistant-digest
 
 > DeepSeek Harness (DSH) 插件：模型只读「过程摘要 + 完整结论」。
 > Feed the model summaries of past steps, keep the final answer intact.
@@ -14,7 +14,7 @@
 
 ```powershell
 # 1. 克隆到插件目录
-git clone https://github.com/GITHUB_USER/dsh-assistant-digest.git "$env:USERPROFILE\.dsh\plugins\dsh-assistant-digest"
+git clone https://github.com/Vivy661/dsh-assistant-digest.git "$env:USERPROFILE\.dsh\plugins\dsh-assistant-digest"
 
 # 2. 让 profile 找得到它（junction 指向源码目录）
 $profile = "$env:USERPROFILE\.dsh\profiles\desktop"
