@@ -14,3 +14,7 @@ yarn.lock
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 本地等待/push 辅助
+.wait-and-push.ps1
+.push-wait.log
